@@ -1,0 +1,1 @@
+Flask beautifulsoup4 requests textblob flask-cors
