@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VeriNews | Cyber-Intelligence Core</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hud-container">
+    <header>
+        <h1>VERINEWS // CORE</h1>
+        <p>Enterprise Deception Detection Framework</p>
+    </header>
+
+    <div class="input-toggle">
+        <button class="toggle-btn active" id="btn-url" onclick="setMode('url')">URL STREAM</button>
+        <button class="toggle-btn" id="btn-text" onclick="setMode('text')">RAW DATA</button>
+    </div>
+
+    <div class="input-group" id="url-group">
+        <input type="text" id="urlInput" placeholder="TARGET URL: https://...">
+    </div>
+
+    <div class="input-group" id="text-group" style="display: none;">
+        <textarea id="textInput" rows="5" placeholder="INJECT RAW TEXTUAL PAYLOAD HERE..."></textarea>
+    </div>
+
+    <button class="cyber-button" onclick="executeAnalysis()">INITIALIZE NEURAL SCAN</button>
+
+    <div class="terminal" id="terminal"></div>
+
+    <div id="result-dashboard">
+        <div class="score-display">
+            <h3 id="res-category" style="margin: 0; font-family: 'Orbitron', sans-serif; letter-spacing: 2px;">STATUS</h3>
+            <div class="score-circle" id="res-score">00</div>
+            <span style="font-family: 'Orbitron', sans-serif; color: var(--text-muted);">CREDIBILITY INDEX</span>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-label">Subjectivity Variance</div>
+                <div class="stat-value" id="res-sub">0.00</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Data Snippet Hash</div>
+                <div class="stat-value" id="res-snippet" style="font-size: 0.8rem; font-family: monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentMode = 'url';
+
+    // Switches between URL and Text input modes
+    function setMode(mode) {
+        currentMode = mode;
+        if(mode === 'url') {
+            document.getElementById('btn-url').classList.add('active');
+            document.getElementById('btn-text').classList.remove('active');
+            document.getElementById('url-group').style.display = 'block';
+            document.getElementById('text-group').style.display = 'none';
+        } else {
+            document.getElementById('btn-text').classList.add('active');
+            document.getElementById('btn-url').classList.remove('active');
+            document.getElementById('text-group').style.display = 'block';
+            document.getElementById('url-group').style.display = 'none';
+        }
+    }
+
+    // Creates the typing effect in the terminal
+    async function printTerminal(message, delay = 500) {
+        const terminal = document.getElementById('terminal');
+        const line = document.createElement('div');
+        line.className = 'terminal-line';
+        line.innerText = `> ${message}`;
+        terminal.appendChild(line);
+        terminal.scrollTop = terminal.scrollHeight; // Auto-scroll to bottom
+        return new Promise(resolve => setTimeout(resolve, delay));
+    }
+
+    // Resets the dashboard before a new scan
+    function resetUI() {
+        const terminal = document.getElementById('terminal');
+        terminal.style.display = 'block';
+        terminal.innerHTML = '';
+        terminal.style.color = '#00ff00'; // Reset to green
+        
+        const dashboard = document.getElementById('result-dashboard');
+        dashboard.style.display = 'none';
+        dashboard.className = ''; // Remove previous state colors
+    }
+
+    // Main function triggered by the button
+    async function executeAnalysis() {
+        const content = currentMode === 'url' ? document.getElementById('urlInput').value : document.getElementById('textInput').value;
+        
+        if (!content) {
+            alert("SYSTEM ERROR: Payload is empty. Please enter text or a URL.");
+            return;
+        }
+
+        resetUI();
+
+        // Simulate futuristic pre-processing in the terminal
+        await printTerminal("Establishing secure connection to VeriNews Backend...", 400);
+        await printTerminal(currentMode === 'url' ? "Bypassing anti-scraping protocols... Extracting DOM..." : "Tokenizing raw text payload...", 800);
+        await printTerminal("Deploying Natural Language Processing models...", 600);
+        await printTerminal("Cross-referencing with global Fact-Check APIs...", 200);
+
+        try {
+            // Actual fetch call to your Python Flask Backend
+            const response = await fetch('/api/analyze', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ type: currentMode, content: content })
+            });
+            
+            const data = await response.json();
+
+            if (data.error) {
+                await printTerminal(`CRITICAL ERROR: ${data.error}`, 0);
+                document.getElementById('terminal').style.color = '#ff0055';
+                return;
+            }
+
+            await printTerminal("Analysis Complete. Rendering Dashboard...", 500);
+
+            // Hide terminal, show dashboard
+            setTimeout(() => {
+                document.getElementById('terminal').style.display = 'none';
+                renderDashboard(data.report, data.extracted_text_snippet);
+            }, 500);
+
+        } catch (error) {
+            await printTerminal("FATAL: Cannot connect to Python Backend. Ensure Flask is running.", 0);
+            document.getElementById('terminal').style.color = '#ff0055';
+        }
+    }
+
+    // Render the final data with Cyberpunk colors
+    function renderDashboard(report, snippet) {
+        const dashboard = document.getElementById('result-dashboard');
+        const scoreElem = document.getElementById('res-score');
+        const categoryElem = document.getElementById('res-category');
+        
+        // Count up animation for the score (0 to final score)
+        let currentScore = 0;
+        const targetScore = report.score;
+        const interval = setInterval(() => {
+            if(currentScore >= targetScore) {
+                clearInterval(interval);
+                scoreElem.innerText = targetScore;
+            } else {
+                currentScore++;
+                scoreElem.innerText = currentScore;
+            }
+        }, 15); 
+
+        categoryElem.innerText = report.risk_category;
+        document.getElementById('res-sub').innerText = report.subjectivity_index.toFixed(2);
+        
+        // Add a fake hex-hash to the snippet for aesthetics
+        const fakeHash = "0x" + Math.random().toString(16).substr(2, 8).toUpperCase() + " | ";
+        document.getElementById('res-snippet').innerText = fakeHash + snippet.substring(0, 55) + "...";
+
+        // Apply Neon Colors based on safety score
+        dashboard.classList.remove('state-safe', 'state-suspect', 'state-fake');
+        if (targetScore >= 70) {
+            dashboard.classList.add('state-safe');
+        } else if (targetScore >= 40) {
+            dashboard.classList.add('state-suspect');
+        } else {
+            dashboard.classList.add('state-fake');
+        }
+
+        dashboard.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>

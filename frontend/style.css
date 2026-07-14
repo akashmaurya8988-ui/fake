@@ -1,0 +1,205 @@
+/* frontend/style.css */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600&display=swap');
+
+:root {
+    --bg-color: #05050a;
+    --glass-bg: rgba(16, 18, 27, 0.6);
+    --glass-border: rgba(0, 243, 255, 0.2);
+    --neon-cyan: #00f3ff;
+    --neon-purple: #bc13fe;
+    --neon-red: #ff0055;
+    --neon-green: #00ff66;
+    --text-main: #e0e6ed;
+    --text-muted: #8b9bb4;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Rajdhani', sans-serif;
+    background-color: var(--bg-color);
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(0, 243, 255, 0.05), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(188, 19, 254, 0.05), transparent 25%);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.hud-container {
+    width: 90%;
+    max-width: 800px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 0 40px rgba(0, 243, 255, 0.1), inset 0 0 20px rgba(188, 19, 254, 0.05);
+    position: relative;
+}
+
+/* Holographic Header */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--glass-border);
+    padding-bottom: 20px;
+}
+
+header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    margin: 0;
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+    letter-spacing: 2px;
+}
+
+header p {
+    color: var(--neon-purple);
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Custom Toggle Switch */
+.input-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.toggle-btn {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--text-muted);
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-family: 'Orbitron', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.toggle-btn.active {
+    background: rgba(0, 243, 255, 0.1);
+    color: var(--neon-cyan);
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+}
+
+/* Inputs */
+.input-group {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+input[type="text"], textarea {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--glass-border);
+    color: var(--neon-cyan);
+    padding: 15px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    box-sizing: border-box;
+    transition: all 0.3s;
+}
+
+input[type="text"]:focus, textarea:focus {
+    outline: none;
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 15px rgba(188, 19, 254, 0.2);
+}
+
+/* Futuristic Button */
+.cyber-button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(90deg, rgba(0,243,255,0.2) 0%, rgba(188,19,254,0.2) 100%);
+    border: 1px solid var(--neon-cyan);
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.cyber-button:hover {
+    background: linear-gradient(90deg, rgba(0,243,255,0.4) 0%, rgba(188,19,254,0.4) 100%);
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+    text-shadow: 0 0 8px #fff;
+}
+
+/* Real-time Terminal Output */
+.terminal {
+    display: none;
+    background: #020205;
+    border: 1px solid #333;
+    border-left: 3px solid var(--neon-purple);
+    padding: 15px;
+    margin-top: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 0.9rem;
+    color: #00ff00;
+    height: 100px;
+    overflow-y: auto;
+}
+
+.terminal-line { margin: 5px 0; }
+
+/* Dashboard Results */
+#result-dashboard {
+    display: none;
+    margin-top: 40px;
+    padding: 25px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 12px;
+    border: 1px solid #333;
+    animation: scanline 2s linear forwards;
+}
+
+.score-display {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.score-circle {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 4rem;
+    font-weight: bold;
+    text-shadow: 0 0 20px currentColor;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 20px;
+}
+
+.stat-box {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 2px solid var(--neon-cyan);
+}
+
+.stat-label { font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; }
+.stat-value { font-size: 1.2rem; font-family: 'Orbitron', sans-serif; margin-top: 5px; }
+
+/* State Colors */
+.state-safe { color: var(--neon-green); border-color: var(--neon-green); }
+.state-suspect { color: #f1c40f; border-color: #f1c40f; }
+.state-fake { color: var(--neon-red); border-color: var(--neon-red); }
